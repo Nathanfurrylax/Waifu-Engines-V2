@@ -40,6 +40,16 @@ export class InMemoryRepository {
     return this.characters.get(characterId) || null;
   }
 
+  findByExternalId(source, externalId) {
+    if (!source || !externalId) return null;
+    for (const c of this.characters.values()) {
+      if (c.source === source && c.external_id === String(externalId)) {
+        return c;
+      }
+    }
+    return null;
+  }
+
   upsertCharacter(character) {
     if (!character.id) {
       character.id = crypto.randomUUID();

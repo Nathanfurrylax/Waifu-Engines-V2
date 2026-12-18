@@ -8,9 +8,10 @@
     "dev": "node server.js",
     "build": "node --check server.js",
     "start": "node server.js",
-    "lint": "node --check server.js && node --check src/engine/index.js && node --check src/service.js && node --check src/repository.js && node --check src/security.js && node --check src/seedData.js"
+    "lint": "node --check server.js && node --check src/oauthHelpers.js && node --check src/jikan.js && node --check src/engine/index.js && node --check src/service.js && node --check src/repository.js && node --check src/security.js && node --check src/seedData.js"
   },
   "dependencies": {
+    "cookie-parser": "^1.4.7",
     "express": "^5.3.0",
     "jose": "^6.3.1"
   }

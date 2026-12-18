@@ -28,8 +28,8 @@ export function buildStates(events) {
     } else if (t === "favorite_removed") {
       st.favorite = false;
     } else if (t === "rating_created" || t === "rating_updated") {
-      const score = Number(ev.payload?.score ?? 0);
-      if (Number.isInteger(score) && score >= 1 && score <= 10) {
+      const score = Number(ev.payload?.score ?? -1);
+      if (Number.isInteger(score) && score >= 0 && score <= 10) {
         st.rating = score;
       }
     } else if (t === "feedback_changed") {
@@ -53,7 +53,7 @@ export function buildStates(events) {
 export function stateSignal(st) {
   const parts = [];
   if (st.rating !== null && st.rating !== undefined) {
-    parts.push((st.rating - 5.5) / 4.5);
+    parts.push((st.rating - 5) / 5);
   }
   if (st.feedback !== null && st.feedback !== undefined) {
     parts.push(FEEDBACK_SIGNAL[st.feedback]);

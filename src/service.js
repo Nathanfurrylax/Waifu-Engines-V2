@@ -50,6 +50,10 @@ export class RecommendationService {
   createCharacter(name, description = "", traits = null, imageUrl = null, source = "custom", externalId = null) {
     const cleanName = String(name || "").trim();
     if (!cleanName) throw new ValidationError("Le nom est obligatoire.");
+    if (source && externalId) {
+      const existing = this.repo.findByExternalId(source, externalId);
+      if (existing) return existing;
+    }
     let finalTraits = Array.isArray(traits) ? [...traits] : [];
     if (!finalTraits.length) {
       finalTraits = extractTraitsFromText(description);
@@ -104,8 +108,8 @@ export class RecommendationService {
 
   rate(userId, characterId, score) {
     this.getCharacter(characterId);
-    if (typeof score !== "number" || !Number.isInteger(score) || score < 1 || score > 10) {
-      throw new ValidationError("La note doit être un entier entre 1 et 10.");
+    if (typeof score !== "number" || !Number.isInteger(score) || score < 0 || score > 10) {
+      throw new ValidationError("La note doit être un entier entre 0 et 10.");
     }
     const existing = this._states(userId)[characterId]?.rating ?? null;
     if (existing === score) return;

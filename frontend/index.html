@@ -1,13 +1,27 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#14141a">
-<title>Waifu Recommendation Engine</title><link rel="stylesheet" href="styles/main.css"></head>
+<title>Waifu Recommendation Engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles/main.css"></head>
 <body>
-<header><h1>✨ Waifu Recommendation Engine</h1>
-  <nav><button data-page="reco" class="active">Pour toi</button> <button data-page="catalog">Catalogue</button>
-  <button data-page="favorites">Favoris</button> <button data-page="profile">Profil</button></nav>
-  <span id="auth-status" aria-live="polite">Connexion…</span>
-  <button id="auth-button" type="button">Connexion Discord</button></header>
+<header>
+  <div class="header-inner">
+    <h1 class="brand">Waifu Recommendation Engine</h1>
+    <nav aria-label="Navigation principale">
+      <button data-page="reco" class="active">Pour toi</button>
+      <button data-page="catalog">Catalogue</button>
+      <button data-page="favorites">Favoris</button>
+      <button data-page="profile">Profil</button>
+    </nav>
+    <div class="header-actions">
+      <span id="auth-status" aria-live="polite">Connexion…</span>
+      <button id="auth-button" type="button">Connexion Discord</button>
+    </div>
+  </div>
+</header>
 <main id="view"><p>Chargement…</p></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script><script src="auth.js"></script><script src="services/api.js"></script>

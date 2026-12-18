@@ -81,10 +81,23 @@ const KEYWORDS = {
   },
   species: {
     elf: ["elf", "elfe"],
-    demon: ["demon", "demone"],
-    android: ["android", "androide", "robot"],
+    demon: ["demon", "demone", "devil"],
+    android: ["android", "androide", "robot", "cyborg"],
     vampire: ["vampire"],
     catgirl: ["catgirl", "neko"],
+    human: ["human", "humaine", "girl", "woman"],
+  },
+  universe: {
+    fantasy: ["magic", "magical", "mage", "witch", "knight", "kingdom", "sword", "fantasy", "dragon", "guild"],
+    science_fiction: ["space", "spaceship", "cyber", "mecha", "futuristic", "laboratory", "scientist", "sci-fi"],
+    contemporary: ["high school", "school", "academy", "student", "club", "tokyo", "japan"],
+    historical: ["samurai", "shrine", "edo", "imperial", "historical"],
+  },
+  role: {
+    heroine: ["protagonist", "heroine", "main character"],
+    rival: ["rival"],
+    antagonist: ["antagonist", "villain", "enemy"],
+    friend: ["childhood friend", "classmate", "ally"],
   },
 };
 
