@@ -1,0 +1,17 @@
+{
+  "name": "waifu-recommendation-engine",
+  "version": "1.0.0",
+  "description": "Moteur hybride de recommandation de personnages : il apprend pourquoi tu aimes certains personnages et propose des suggestions pertinentes, variées et explicables.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "build": "node --check server.js",
+    "start": "node server.js",
+    "lint": "node --check server.js && node --check src/engine/index.js && node --check src/service.js && node --check src/repository.js && node --check src/security.js && node --check src/seedData.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "jose": "^6.3.1"
+  }
+}
